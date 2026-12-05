@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Perfume Market Research Survey</title>
+  <meta name="description" content="A 5-minute, anonymous survey on how people aged 10–20 choose, buy and wear perfume. 25 multiple-choice questions for a market research project.">
+  <meta name="theme-color" content="#1f3fc4">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Perfume Market Research Survey">
+  <meta property="og:description" content="25 quick questions on fragrance, budget, brands and what makes you buy. Ages 10–20 · about 5 minutes · anonymous.">
+  <meta property="og:image" content="https://reyhaan07.github.io/Survey/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A glass perfume bottle on a cobalt background with the words Perfume Market Research Survey">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-view="home">
+  <p class="preview-badge" id="preview-badge" hidden>Preview mode · not connected to Google Sheets</p>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Shared drawing parts for every perfume bottle on the page -->
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="g-gold" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#7a4b14"/>
+        <stop offset=".18" stop-color="#f6d998"/>
+        <stop offset=".42" stop-color="#b9842f"/>
+        <stop offset=".68" stop-color="#ffe9b8"/>
+        <stop offset="1" stop-color="#6e4210"/>
+      </linearGradient>
+      <linearGradient id="g-glass" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#fff" stop-opacity=".4"/>
+        <stop offset=".15" stop-color="#fff" stop-opacity=".1"/>
+        <stop offset=".5" stop-color="#fff" stop-opacity=".02"/>
+        <stop offset=".86" stop-color="#fff" stop-opacity=".08"/>
+        <stop offset="1" stop-color="#fff" stop-opacity=".32"/>
+      </linearGradient>
+      <linearGradient id="g-juice" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#ff5f8f"/>
+        <stop offset=".3" stop-color="#ff8a8a"/>
+        <stop offset=".55" stop-color="#ffab84"/>
+        <stop offset=".8" stop-color="#ffc98a"/>
+        <stop offset="1" stop-color="#ffe3a8"/>
+      </linearGradient>
+      <linearGradient id="g-sheen" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#2a0b3a" stop-opacity=".22"/>
+        <stop offset=".22" stop-color="#fff" stop-opacity=".16"/>
+        <stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+        <stop offset="1" stop-color="#2a0b3a" stop-opacity=".2"/>
+      </linearGradient>
+      <radialGradient id="g-shadow" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#06124a" stop-opacity=".6"/>
+        <stop offset="1" stop-color="#06124a" stop-opacity="0"/>
+      </radialGradient>
+      <clipPath id="clip-cavity"><rect x="52" y="112" width="216" height="300" rx="34"/></clipPath>
+      <clipPath id="clip-mini"><rect x="3" y="11" width="18" height="22" rx="4.5"/></clipPath>
+
+      <symbol id="bottle-back" viewBox="0 0 320 470">
+        <ellipse cx="160" cy="452" rx="132" ry="13" fill="url(#g-shadow)"/>
+        <rect x="36" y="96" width="248" height="348" rx="48" fill="#fff" fill-opacity=".1"/>
+      </symbol>
+
+      <symbol id="bottle-front" viewBox="0 0 320 470">
+        <path d="M160 100V402" stroke="#fff" stroke-opacity=".3" stroke-width="2.5" fill="none"/>
+        <rect x="36" y="96" width="248" height="348" rx="48" fill="url(#g-glass)"/>
+        <rect x="52" y="112" width="216" height="300" rx="34" fill="none" stroke="#fff" stroke-opacity=".24"/>
+        <rect x="37" y="97" width="246" height="346" rx="47" fill="none" stroke="#fff" stroke-opacity=".72" stroke-width="2"/>
+        <rect x="60" y="128" width="13" height="262" rx="6.5" fill="#fff" fill-opacity=".4"/>
+        <rect x="80" y="140" width="4" height="200" rx="2" fill="#fff" fill-opacity=".22"/>
+        <rect x="255" y="150" width="5" height="214" rx="2.5" fill="#fff" fill-opacity=".28"/>
+        <path d="M60 116C62 106 72 101 90 100H122" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <rect x="58" y="418" width="204" height="15" rx="7.5" fill="#fff" fill-opacity=".18"/>
+        <rect x="98" y="222" width="124" height="120" rx="6" fill="#fffaf6"/>
+        <rect x="104" y="228" width="112" height="108" rx="3" fill="none" stroke="#1f3fc4" stroke-opacity=".38"/>
+        <text x="160" y="289" text-anchor="middle" font-family="'Instrument Serif', Georgia, serif" font-size="43" fill="#1f3fc4">N° 25</text>
+        <text x="160" y="315" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1f3fc4">Perfume Survey</text>
+        <rect x="138" y="72" width="44" height="28" fill="#fff" fill-opacity=".24" stroke="#fff" stroke-opacity=".6"/>
+        <rect x="118" y="46" width="84" height="34" rx="8" fill="url(#g-gold)"/>
+        <path d="M130 50v26M142 50v26M154 50v26M166 50v26M178 50v26M190 50v26" stroke="#5c3a0c" stroke-opacity=".28" stroke-width="1.5"/>
+        <rect x="120" y="47" width="80" height="6" rx="3" fill="#fff" fill-opacity=".32"/>
+        <rect x="137" y="16" width="46" height="32" rx="10" fill="url(#g-gold)"/>
+        <rect x="141" y="18" width="38" height="5" rx="2.5" fill="#fff" fill-opacity=".35"/>
+        <ellipse cx="180" cy="31" rx="3" ry="3.4" fill="#4a2c0b"/>
+      </symbol>
+
+      <symbol id="mini-bottle" viewBox="0 0 24 36">
+        <rect x="9" y="1" width="6" height="4.5" rx="1.4" fill="url(#g-gold)"/>
+        <rect x="7" y="5" width="10" height="5" rx="1.4" fill="url(#g-gold)"/>
+        <rect x="3" y="11" width="18" height="22" rx="4.5" fill="#fff" fill-opacity=".14"/>
+      </symbol>
+
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-drop" viewBox="0 0 24 32"><path d="M12 1.5C12 1.5 2 13.2 2 20.5a10 10 0 0 0 20 0C22 13.2 12 1.5 12 1.5Z"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ═══════════════════════  HOME  ═══════════════════════ -->
+  <div class="view view-home" id="view-home">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Perfume Survey, back to top">
+        <svg class="brand-mark" viewBox="0 0 24 36" aria-hidden="true"><use href="#mini-bottle" width="24" height="36"/><rect x="3" y="19" width="18" height="14" fill="url(#g-juice)" clip-path="url(#clip-mini)"/></svg>
+        <span>Perfume Survey</span>
+      </a>
+      <nav class="topnav" aria-label="Page sections">
+        <a href="#about">About</a>
+        <a href="#covers">Chapters</a>
+        <a href="#details">Details</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <p class="kicker">A market research survey for ages 10–20</p>
+        <h1 class="word" id="hero-title">Perfume<span class="sr-only"> Market Research Survey</span></h1>
+
+        <div class="stage" aria-hidden="true">
+          <div class="frost"></div>
+          <svg class="bottle" viewBox="0 0 320 470">
+            <use href="#bottle-back" width="320" height="470"/>
+            <g clip-path="url(#clip-cavity)">
+              <rect x="40" y="198" width="240" height="230" fill="url(#g-juice)"/>
+              <g class="surface" transform="translate(0 198)">
+                <g class="wave-move">
+                  <path d="M-80 0Q-60-6-40 0T0 0T40 0T80 0T120 0T160 0T200 0T240 0T280 0T320 0T360 0T400 0V14H-80Z" fill="#ffe3a8"/>
+                  <path d="M-80 0Q-60-6-40 0T0 0T40 0T80 0T120 0T160 0T200 0T240 0T280 0T320 0T360 0T400 0" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+                </g>
+              </g>
+              <g class="bubbles">
+                <circle cx="96" cy="400" r="3"/><circle cx="128" cy="404" r="2"/><circle cx="214" cy="402" r="3.5"/><circle cx="236" cy="404" r="2"/><circle cx="182" cy="406" r="2.5"/>
+              </g>
+              <rect x="40" y="110" width="240" height="310" fill="url(#g-sheen)"/>
+            </g>
+            <use href="#bottle-front" width="320" height="470"/>
+          </svg>
+          <div class="mist" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <span class="note n1"><i style="--c:#ff7aa8"></i>Floral</span>
+          <span class="note n2"><i style="--c:#ff9a73"></i>Fruity</span>
+          <span class="note n3"><i style="--c:#f3e06a"></i>Fresh &amp; citrus</span>
+          <span class="note n4"><i style="--c:#c8946a"></i>Woody &amp; musky</span>
+        </div>
+
+        <p class="rest" aria-hidden="true">Market Research Survey</p>
+        <p class="lead">Hello! We are conducting this survey as part of a market research project to understand the preferences, interests, and purchasing behavior of people aged 10–20 towards perfumes.</p>
+
+        <div class="home-actions" id="home-actions">
+          <button class="btn btn-primary btn-lg" type="button" data-action="start">
+            <span data-label>Start the survey</span>
+            <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </button>
+          <a class="btn btn-ghost btn-lg" href="#about">About the research</a>
+        </div>
+
+        <div class="notice" id="home-notice" hidden>
+          <p class="notice-text" id="home-notice-text"></p>
+          <div class="notice-actions" id="home-notice-actions"></div>
+        </div>
+
+        <ul class="meta" aria-label="At a glance">
+          <li>25 questions</li>
+          <li>About 5 minutes</li>
+          <li>Anonymous</li>
+        </ul>
+      </section>
+
+      <section class="band band-light about" id="about" aria-labelledby="about-title">
+        <div class="wrap about-grid">
+          <div>
+            <h2 class="h2" id="about-title">Why we’re asking</h2>
+            <p class="label">Research objective</p>
+            <p class="objective">To study consumer preferences and purchasing behavior towards perfumes, focusing on fragrance choices, pricing, brand awareness, and factors influencing buying decisions among people aged 10–20 years.</p>
+          </div>
+          <div class="about-text">
+            <p>This survey focuses on fragrance preferences, purchasing habits, preferred price ranges, brand awareness, and the factors that influence perfume-buying decisions.</p>
+            <p>Your participation is valuable to our research. Please answer all the questions honestly based on your personal preferences. Your responses will be used only for educational and research purposes.</p>
+            <p class="signoff">Thank you for your valuable time and participation!</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band covers" id="covers" aria-labelledby="covers-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 class="h2" id="covers-title">Five chapters, five questions each</h2>
+            <p class="section-sub">The questions follow the five areas of our research. Every answer adds a drop to your bottle — finish all five chapters to fill it.</p>
+          </div>
+          <ol class="chapters">
+            <li class="chapter" style="--c:#ff5f8f">
+              <svg class="drop" aria-hidden="true"><use href="#i-drop"/></svg>
+              <h3>You &amp; perfume</h3>
+              <p>Consumer profile and perfume usage</p>
+              <span class="range">Questions 1–5</span>
+            </li>
+            <li class="chapter" style="--c:#ff8a8a">
+              <svg class="drop" aria-hidden="true"><use href="#i-drop"/></svg>
+              <h3>How you shop</h3>
+              <p>Purchasing habits and budget</p>
+              <span class="range">Questions 6–10</span>
+            </li>
+            <li class="chapter" style="--c:#ffab84">
+              <svg class="drop" aria-hidden="true"><use href="#i-drop"/></svg>
+              <h3>Brands &amp; ads</h3>
+              <p>Brand awareness and advertising influence</p>
+              <span class="range">Questions 11–15</span>
+            </li>
+            <li class="chapter" style="--c:#ffc98a">
+              <svg class="drop" aria-hidden="true"><use href="#i-drop"/></svg>
+              <h3>Scent &amp; bottle</h3>
+              <p>Fragrance and product preferences</p>
+              <span class="range">Questions 16–20</span>
+            </li>
+            <li class="chapter" style="--c:#ffe3a8">
+              <svg class="drop" aria-hidden="true"><use href="#i-drop"/></svg>
+              <h3>Making the choice</h3>
+              <p>Factors affecting perfume-buying decisions</p>
+              <span class="range">Questions 21–25</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="band band-light details" id="details" aria-labelledby="details-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 class="h2" id="details-title">Survey details</h2>
+            <p class="section-sub">Simple multiple-choice questions — select one answer for each. This is consumer market research, not a quiz or test.</p>
+          </div>
+          <dl class="facts">
+            <div><dt>25</dt><dd>multiple-choice questions</dd></div>
+            <div><dt>4</dt><dd>options per question — pick the one that fits you</dd></div>
+            <div><dt>10–20</dt><dd>the age group taking part</dd></div>
+            <div><dt>5 min</dt><dd>about how long it takes; progress saves as you go</dd></div>
+            <div><dt>Anonymous</dt><dd>no names, emails or sign-ins</dd></div>
+            <div><dt>No wrong answers</dt><dd>just answer honestly, from your own preferences</dd></div>
+          </dl>
+          <div class="details-cta">
+            <button class="btn btn-cobalt btn-lg" type="button" data-action="start">
+              <span data-label>Start the survey</span>
+              <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-row">
+        <span class="brand brand-static">
+          <svg class="brand-mark" viewBox="0 0 24 36" aria-hidden="true"><use href="#mini-bottle" width="24" height="36"/><rect x="3" y="19" width="18" height="14" fill="url(#g-juice)" clip-path="url(#clip-mini)"/></svg>
+          <span>Perfume Market Research Survey</span>
+        </span>
+        <p>Responses are anonymous and used only for educational and research purposes.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════  SURVEY + REVIEW  ═══════════════════════ -->
+  <div class="view view-flow" id="view-flow" hidden>
+    <header class="s-top">
+      <div class="s-top-row">
+        <span class="brand brand-static">
+          <svg class="brand-mark" viewBox="0 0 24 36" aria-hidden="true"><use href="#mini-bottle" width="24" height="36"/><rect x="3" y="19" width="18" height="14" fill="url(#g-juice)" clip-path="url(#clip-mini)"/></svg>
+          <span>Perfume Survey</span>
+        </span>
+        <p class="s-count" id="s-count" aria-hidden="true"></p>
+        <svg class="mini" viewBox="0 0 24 36" aria-hidden="true">
+          <use href="#mini-bottle" width="24" height="36"/>
+          <rect class="mini-fill" id="mini-fill" x="3" y="33" width="18" height="0" fill="url(#g-juice)" clip-path="url(#clip-mini)"/>
+          <rect x="3" y="11" width="18" height="22" rx="4.5" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.3"/>
+        </svg>
+        <button class="icon-btn" type="button" data-action="exit" aria-label="Leave the survey (your answers are saved on this device)" title="Leave — your answers are saved">
+          <svg class="i" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div class="progress" id="progress" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0">
+        <span class="seg" style="--c:#ff5f8f"><i></i></span>
+        <span class="seg" style="--c:#ff8a8a"><i></i></span>
+        <span class="seg" style="--c:#ffab84"><i></i></span>
+        <span class="seg" style="--c:#ffc98a"><i></i></span>
+        <span class="seg" style="--c:#ffe3a8"><i></i></span>
+      </div>
+    </header>
+
+    <div class="s-main">
+      <aside class="s-aside" aria-hidden="true">
+        <div class="s-bottle-wrap">
+          <svg class="bottle s-bottle" id="flow-bottle" viewBox="0 0 320 470">
+            <use href="#bottle-back" width="320" height="470"/>
+            <g clip-path="url(#clip-cavity)">
+              <g class="layers"></g>
+              <g class="surface">
+                <g class="wave-move">
+                  <path class="wave-fill" d="M-80 0Q-60-6-40 0T0 0T40 0T80 0T120 0T160 0T200 0T240 0T280 0T320 0T360 0T400 0V14H-80Z" fill="#ff5f8f"/>
+                  <path d="M-80 0Q-60-6-40 0T0 0T40 0T80 0T120 0T160 0T200 0T240 0T280 0T320 0T360 0T400 0" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+                </g>
+              </g>
+              <rect x="40" y="110" width="240" height="310" fill="url(#g-sheen)"/>
+            </g>
+            <circle class="droplet" cx="160" cy="104" r="7" fill="#ff5f8f" opacity="0"/>
+            <use href="#bottle-front" width="320" height="470"/>
+          </svg>
+          <p class="fill-label" id="fill-label"></p>
+        </div>
+        <ol class="legend" id="legend"></ol>
+      </aside>
+
+      <div class="s-panel">
+        <!-- Question panel -->
+        <section class="panel" id="panel-question" aria-label="Question">
+          <form id="q-form" class="q-form" novalidate>
+            <div class="q-stage" id="q-stage"></div>
+            <p class="q-error" id="q-error" role="alert" hidden>Please choose an answer to continue.</p>
+            <div class="s-nav">
+              <button class="btn btn-ghost" type="button" data-action="prev" id="prev-btn">
+                <svg class="i" aria-hidden="true"><use href="#i-back"/></svg><span>Back</span>
+              </button>
+              <button class="btn btn-primary" type="submit" id="next-btn">
+                <span id="next-label">Next</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </button>
+            </div>
+            <p class="kbd-hint">Tip: press <kbd>A</kbd>–<kbd>D</kbd> to answer, <kbd>Enter</kbd> to continue.</p>
+          </form>
+        </section>
+
+        <!-- Review panel -->
+        <section class="panel" id="panel-review" aria-labelledby="review-title" hidden>
+          <div class="review-head">
+            <p class="chip"><i style="--c:#ffe3a8"></i>Your bottle is full</p>
+            <h2 class="h2" id="review-title" tabindex="-1">Review your answers</h2>
+            <p class="section-sub">Tap any answer to change it. When you’re happy, send them in.</p>
+          </div>
+          <div class="review-list" id="review-list"></div>
+          <div class="submit-box">
+            <div class="alert" id="submit-error" role="alert" hidden>
+              <p class="alert-title" id="submit-error-title">We couldn’t send your answers</p>
+              <p class="alert-text" id="submit-error-text"></p>
+            </div>
+            <button class="btn btn-primary btn-lg btn-block" type="button" data-action="submit" id="submit-btn">
+              <span class="spinner" aria-hidden="true"></span>
+              <span id="submit-label">Submit my answers</span>
+            </button>
+            <p class="fine">Anonymous · used only for educational and research purposes</p>
+          </div>
+        </section>
+      </div>
+    </div>
+    <p class="sr-only" id="live" aria-live="polite"></p>
+  </div>
+
+  <!-- ═══════════════════════  THANK YOU  ═══════════════════════ -->
+  <div class="view view-thanks" id="view-thanks" hidden>
+    <main class="t-main">
+      <div class="t-stage" aria-hidden="true">
+        <div class="t-glow"></div>
+        <svg class="bottle t-bottle" id="thanks-bottle" viewBox="0 0 320 470">
+          <use href="#bottle-back" width="320" height="470"/>
+          <g clip-path="url(#clip-cavity)">
+            <g class="layers"></g>
+            <g class="surface">
+              <g class="wave-move">
+                <path class="wave-fill" d="M-80 0Q-60-6-40 0T0 0T40 0T80 0T120 0T160 0T200 0T240 0T280 0T320 0T360 0T400 0V14H-80Z" fill="#ffe3a8"/>
+                <path d="M-80 0Q-60-6-40 0T0 0T40 0T80 0T120 0T160 0T200 0T240 0T280 0T320 0T360 0T400 0" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+              </g>
+            </g>
+            <g class="bubbles">
+              <circle cx="96" cy="400" r="3"/><circle cx="128" cy="404" r="2"/><circle cx="214" cy="402" r="3.5"/><circle cx="236" cy="404" r="2"/><circle cx="182" cy="406" r="2.5"/>
+            </g>
+            <rect x="40" y="110" width="240" height="310" fill="url(#g-sheen)"/>
+          </g>
+          <use href="#bottle-front" width="320" height="470"/>
+        </svg>
+        <div class="mist mist-burst"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="petals"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="t-copy">
+        <h2 class="t-title" id="thanks-title" tabindex="-1">Thank you!</h2>
+        <p class="t-text">Thank you for taking the time to complete our survey. Your valuable responses will help us with our perfume market research project!</p>
+        <p class="t-preview" id="thanks-preview" hidden>Preview mode: this response was <strong>not saved</strong>, because the survey isn’t connected to Google Sheets yet. Add your Apps Script URL in <code>assets/js/config.js</code>.</p>
+        <div class="t-actions">
+          <button class="btn btn-primary btn-lg" type="button" data-action="share">
+            <svg class="i" aria-hidden="true"><use href="#i-share"/></svg><span>Share with friends</span>
+          </button>
+          <button class="btn btn-ghost btn-lg" type="button" data-action="home">Back to home</button>
+        </div>
+        <p class="fine">Know someone aged 10–20? Every extra response makes the research stronger.</p>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><p class="noscript">Please turn on JavaScript to take this survey.</p></noscript>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/questions.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

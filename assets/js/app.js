@@ -565,7 +565,7 @@
   /* ---------------- thank you ---------------- */
   function showThanks(preview, play) {
     setView('thanks');
-    history.replaceState({ survey: 'thanks' }, '', '#thanks');
+    replaceHistory({ survey: 'thanks' }, '', '#thanks');
     $('#thanks-preview').hidden = !preview;
     if (bottles.thanks) bottles.thanks.set(PER_CHAPTER, false);
     const v = views.thanks;
@@ -648,6 +648,14 @@
     toast('Answers cleared — start whenever you’re ready.');
   }
 
+  /* ---------------- history (guarded: some sandboxed frames refuse it) ---------------- */
+  function pushHistory(data, title, url) {
+    try { history.pushState(data, title, url); } catch (e) { /* no history here: the buttons still work */ }
+  }
+  function replaceHistory(data, title, url) {
+    try { history.replaceState(data, title, url); } catch (e) { /* ignore */ }
+  }
+
   /* ---------------- entering / leaving the survey ---------------- */
   function start() {
     if (!state.startedAt) state.startedAt = Date.now();
@@ -659,8 +667,8 @@
 
   function enterFlow(target) {
     setView('flow');
-    if (location.hash === '#survey') history.replaceState({ survey: true }, '', '#survey');
-    else history.pushState({ survey: true }, '', '#survey');
+    if (location.hash === '#survey') replaceHistory({ survey: true }, '', '#survey');
+    else pushHistory({ survey: true }, '', '#survey');
     editing = false;
     fillBottle(false);
     if (target === 'review') {
@@ -675,14 +683,14 @@
     clearTimeout(advanceTimer);
     editing = false;
     setView('home');
-    history.replaceState(null, '', pageUrl());
+    replaceHistory(null, '', pageUrl());
     updateHome();
     if (withToast && answeredCount() > 0) toast('Your answers are saved — come back any time.');
   }
 
   function goHome() {
     setView('home');
-    history.replaceState(null, '', pageUrl());
+    replaceHistory(null, '', pageUrl());
     updateHome();
   }
 
@@ -690,13 +698,13 @@
   window.addEventListener('popstate', () => {
     if (view === 'flow') {
       if (editing || panel === 'review') {
-        history.pushState({ survey: true }, '', '#survey');
+        pushHistory({ survey: true }, '', '#survey');
         if (editing) { editing = false; openReview(); }
         else { showQuestionPanel(); goTo(TOTAL - 1, 'back'); }
         return;
       }
       if (state.index > 0) {
-        history.pushState({ survey: true }, '', '#survey');
+        pushHistory({ survey: true }, '', '#survey');
         goTo(state.index - 1, 'back');
         return;
       }
@@ -791,7 +799,7 @@
   } else if (location.hash === '#thanks' && state.submittedAt && answeredCount() === 0) {
     showThanks(state.preview, false);
   } else {
-    if (location.hash === '#thanks') history.replaceState(null, '', pageUrl());
+    if (location.hash === '#thanks') replaceHistory(null, '', pageUrl());
     setView('home');
     updateHome();
     onScroll();

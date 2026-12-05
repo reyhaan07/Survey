@@ -13,5 +13,5 @@
  *    works, but answers are not saved anywhere.
  */
 window.SURVEY_CONFIG = {
-  scriptUrl: '',
+  scriptUrl: 'https://script.google.com/macros/s/AKfycbwLkrd8yaeEmPd7Icw7em0IJ1FkBWrfxDHd-X2K82lo6QuRPYJ2XOVlMVt4RPPqJoeB/exec',
 };
